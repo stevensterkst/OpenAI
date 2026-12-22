@@ -157,3 +157,7 @@ The Applicant resides abroad and asks the authority to consider dispensing with 
 - Attach only exhibits actually included and number them consistently.
 - Sign the German request with handwritten signature for paper filing or a legally valid QES for valid electronic filing.
 - Verify the electronic channel/recipient with the authority before relying on electronic submission; otherwise use signed paper delivery and retain proof of receipt.
+
+
+## Filing-channel correction — verified 22 December 2026
+The City of Kloten's official page now states that contested proceedings must use **justitia.swiss**, with the public delivery address **FCVJA95V** (general public delivery address). It does not direct contested proceedings to PrivaSphere. The city's separate administrative-input instructions mention PrivaSphere/IncaMail, but expressly distinguish contested proceedings and route those to justitia.swiss. Accordingly, do not send this conciliation request to a guessed PrivaSphere recipient or ordinary email address. Use justitia.swiss, select the competent recipient using the published address FCVJA95V, and confirm the platform accepts the conciliation request and the required electronic signature. If you cannot use justitia.swiss, file signed paper originals by registered international courier/hand delivery and retain the delivery receipt. Official sources: https://www.kloten.ch/elektronische-eingaben and https://www.kloten.ch/aemter/3750.
