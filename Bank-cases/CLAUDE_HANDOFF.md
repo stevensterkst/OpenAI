@@ -23,3 +23,10 @@
 
 ## Current amendment
 Read `Bank-cases-Swiss-Saxo-transfer-out-addendum-2026-12-22.md` first. It records the newly retrieved Gmail evidence and the corrected account classification. Continue by integrating it into the main working dossier and preparing separate, properly addressed Swiss pleadings only after verifying the indispensable items listed in section 8 of that addendum.
+
+
+## 22 December 2026 — verified electronic filing channels
+- Kloten: official City page distinguishes contested proceedings from municipal administrative submissions. Contested proceedings are directed to **justitia.swiss**, public delivery address **FCVJA95V**. PrivaSphere is mentioned for a separate administrative channel, not the contested-proceedings channel. Do not direct the user to PrivaSphere for Kloten conciliation.
+- Geneva: official judiciary lists **tpi.securise@justice.ge.ch** for secure communications to Tribunal de première instance. This can be selected in PrivaSphere only if the platform recognises the exact secure recipient and the authority confirms the specific conciliation filing is accepted there.
+- Kloten office contact remains Friedensrichteramt Kloten + Flughafen, Schaffhauserstrasse 135, Postfach, 8302 Kloten, tel. +41 44 814 35 50, friedensrichter@kloten.ch. Ordinary email is not a valid formal filing channel.
+Official references: https://www.kloten.ch/elektronische-eingaben ; https://www.kloten.ch/aemter/3750 ; https://justice.ge.ch/fr/contenu/communication-electronique.
