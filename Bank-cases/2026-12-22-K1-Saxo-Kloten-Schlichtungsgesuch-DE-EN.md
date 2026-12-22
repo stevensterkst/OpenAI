@@ -76,7 +76,7 @@ Schaffhauserstrasse 135, Postfach, 8302 Kloten, Schweiz
 5. Strateo-E-Mail vom 4. März 2021 samt «SAXO GTC EN.pdf».
 6. Saxo-E-Mail vom 25. Oktober 2021 und Antwort des Gesuchstellers vom 3. November 2021.
 7. Saxo-Bestätigungen vom 31. August und 18. November 2026.
-8. Saxo-KYC-E-Mail vom 27. Oktober 2026, Antwort und tatsächlich übermittelte Anhänge.
+8. Saxo-KYC-E-Mails vom 9. Oktober, 27. Oktober und 3. November 2026; Antwort vom 27. Oktober samt Passkopie; gesonderter Nachweis, ob ein offizieller Empfängerbankauszug übermittelt und akzeptiert wurde.
 9. Saxo-E-Mail vom 15. Dezember 2026, Referenz Email:0267000788.
 10. Saxo Portfolio Report CH-13722757, Berichtszeitraum 1. Januar–28. August 2026.
 11. Empfängerbankauszug vom 31. August bis zum tatsächlichen Einreichungstag.
