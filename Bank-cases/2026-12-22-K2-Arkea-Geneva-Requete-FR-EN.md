@@ -128,7 +128,7 @@ Le requérant demande que les communications soient adressées à son adresse co
 
 ### III. Law and jurisdiction — subject to verification
 
-The claims rely, depending on the facts established, on Arts 97, 398(2) and 400(1) CO and the rules on restitution and damages. Application of Art. 12 CPC (branch jurisdiction) and Geneva jurisdiction must be confirmed against the exact legal status of the former branch, the dates of the disputed acts and the connection between the claims and that establishment’s activities. Do not file in Geneva until jurisdiction is confirmed.
+The claims rely, depending on the facts established, on Arts 97, 398(2) and 400(1) CO and the rules on restitution and damages. Geneva jurisdiction is asserted under Art. 12 CPC (branch) and, for the defendant domiciled in France, Art. 5(5) of the Lugano Convention, insofar as the claims arise from the operation of the Geneva establishment while it was active. The branch’s later deregistration does not by itself determine whether earlier acts fell within its activities. A certified Zefix/commercial-register extract and historical documents must nevertheless confirm that the branch was registered in Geneva on the relevant dates and that the disputed acts are sufficiently connected with its operation. If that cannot be established, Geneva jurisdiction must not be assumed.
 
 Art. 135(2) CO is invoked for interruption only as to claims that remain unbarred on the filing date and are sufficiently identified by the facts and relief above. This request cannot revive an expired claim.
 
@@ -144,7 +144,7 @@ The Applicant resides abroad and asks the authority to consider dispensing with 
 - Confirm the claimant’s exact legal name, date of birth and complete address.
 - Obtain certified/current French company extract for ARKEA DIRECT BANK and confirm service address.
 - Obtain certified/current Zefix/FOSC extract for the former Geneva branch, including radiation date and legal history.
-- Obtain written Swiss counsel confirmation of Geneva venue under Art. 12 CPC; if unavailable, do not file this request in Geneva.
+- Obtain certified Zefix/commercial-register history and verify Geneva jurisdiction under Art. 12 CPC and Lugano Convention Art. 5(5), including the link between each pleaded claim and the branch's activities; if not established, do not file in Geneva.
 - Decide whether to use the optional-conciliation route under Art. 199(2)(a) CPC against a foreign-domiciled respondent or a different competent court route.
 - Establish and justify a genuine provisional minimum Streitwert.
 - Attach the actual exhibits, with consistent numbering.
