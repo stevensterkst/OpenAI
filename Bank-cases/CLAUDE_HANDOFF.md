@@ -30,3 +30,13 @@ Read `Bank-cases-Swiss-Saxo-transfer-out-addendum-2026-12-22.md` first. It recor
 - Geneva: official judiciary lists **tpi.securise@justice.ge.ch** for secure communications to Tribunal de première instance. This can be selected in PrivaSphere only if the platform recognises the exact secure recipient and the authority confirms the specific conciliation filing is accepted there.
 - Kloten office contact remains Friedensrichteramt Kloten + Flughafen, Schaffhauserstrasse 135, Postfach, 8302 Kloten, tel. +41 44 814 35 50, friedensrichter@kloten.ch. Ordinary email is not a valid formal filing channel.
 Official references: https://www.kloten.ch/elektronische-eingaben ; https://www.kloten.ch/aemter/3750 ; https://justice.ge.ch/fr/contenu/communication-electronique.
+
+
+## 22 December 2026 — e-filing corrections
+
+- Kloten conciliation: recipient is Friedensrichteramt Kloten + Flughafen, not the municipality's Stadtrat/Stadtammannamt or Bezirksgericht Bülach. The public PrivaSphere directory does not list the Kloten Friedensrichteramt; its exact eGov recipient must be confirmed by that office. Never use the ordinary enquiry email as formal filing destination.
+- Kloten subsequent civil action: public PrivaSphere directory lists Bezirksgericht Bülach at **bezirksgericht_buelach_zh_j40@privasphere.com**. Use only in eGov registered mode with QES-signed filing.
+- Canton Zürich confirms PrivaSphere and IncaMail are interoperable and both selectable. The Obergericht's IncaMail regulation applies to Obergericht, Handelsgericht and Bezirksgerichte; do not automatically extend it to Friedensrichterämter.
+- Geneva conciliation: PrivaSphere directory lists **jp@justice.ge.ch** for Justice de paix. Supersedes any earlier suggestion to use TPI for conciliation.
+- justitia.swiss is pilot-limited for private parties absent a participating-authority invitation; BEKJ expected 1 July 2027.
+Official sources: https://www.zh.ch/de/politik-staat/kanton/kantonale-verwaltung/digitale-verwaltung/online-dienstleistungen/mailsysteme-fuer-elektronische-eingaben.html ; https://www.gerichte-zh.ch/sites/default/files/2026-01/Handbuch%20f%C3%BCr%20die%20Friedensrichterinnen%20und%20Friedensrichter%20des%20Kantons%20Z%C3%BCrich%20%284.%20Aufl.%20Version%202.0%29.pdf ; https://www.privasphere.com/authorities_en.jsp ; https://www.justitia40.ch/de/projekte/plattform.
