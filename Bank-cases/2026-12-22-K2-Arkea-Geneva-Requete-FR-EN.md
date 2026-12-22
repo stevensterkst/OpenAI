@@ -160,3 +160,12 @@ Geneva's official judiciary page lists **tpi.securise@justice.ge.ch** for secure
 The Geneva judiciary's official secure-communication directory lists **jp@justice.ge.ch** for the **Justice de paix**, and **tpi.securise@justice.ge.ch** for the Tribunal de première instance. For an ordinary civil conciliation request, address the filing to the **Justice de paix / civil conciliation authority**, not to the TPI merely because that court hears civil merits. The official general contacts page lists Tribunal civil/TPI at Rue de l'Athénée 6-8, but it does not establish that this is the Justice de paix's postal registry address. Confirm the Justice de paix's exact postal address and filing desk before sending paper. Secure email addresses are for secure communications only; use PrivaSphere only if it recognises jp@justice.ge.ch and the authority confirms acceptance of formal filings by that method.
 The CPC Art. 199(2)(a) option is important: because ARKEA DIRECT BANK is domiciled in France, the claimant may unilaterally waive conciliation and bring an action directly before the competent court. The claimant may nevertheless elect conciliation; the request must clearly say so. This choice should be made deliberately because the aim here is an Art. 135(2) CO interruptive filing, not an unnecessary delay.
 Official sources: https://justice.ge.ch//fr/contenu/communication-electronique ; https://justice.ge.ch/justice/fr/contenu/contacts-et-acces ; https://www.fedlex.admin.ch/redirect/rs/272/en.
+
+
+## 22 December 2026 — Geneva PrivaSphere recipient verification
+
+The public PrivaSphere interoperable eGov directory lists **Justice de paix — jp@justice.ge.ch**. This is the secure eGov recipient for Geneva's conciliation authority. Use PrivaSphere registered eGov mode and a QES-signed French request. Do not use ordinary email. The earlier suggestion to use the TPI address for a conciliation request is superseded.
+
+The directory separately lists selected Tribunal civil / Tribunal de première instance chamber-specific addresses. Do not use a TPI chamber address for a Justice de paix conciliation request. If the matter proceeds to the merits court, identify the assigned competent chamber and its corresponding eGov recipient; do not guess a generic TPI address.
+
+Official directory: https://www.privasphere.com/authorities_en.jsp ; Geneva judiciary: https://justice.ge.ch/fr/contenu/communication-electronique.
