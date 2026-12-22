@@ -150,3 +150,7 @@ The Applicant resides abroad and asks the authority to consider dispensing with 
 - Attach the actual exhibits, with consistent numbering.
 - Sign the French filing with handwritten signature or valid QES.
 - Confirm that the secure recipient/channel accepts this type of conciliation filing; do not assume that a general court secure address is the right conciliation filing desk.
+
+
+## Secure-channel correction — verified 22 December 2026
+Geneva's official judiciary page lists **tpi.securise@justice.ge.ch** for secure electronic communications to the Tribunal de première instance. This address is intended for secure exchange and should be selected as the recipient in PrivaSphere only if the platform recognises it and the submission instructions for this specific conciliation authority confirm acceptance. Do not send an ordinary email. Official source: https://justice.ge.ch/fr/contenu/communication-electronique. This channel point does not cure the unresolved Geneva jurisdiction question described above.
