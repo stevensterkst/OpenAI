@@ -5,7 +5,7 @@
 
 ## A. French filing text
 
-**Au Tribunal de première instance du canton de Genève — Autorité de conciliation en matière civile**  
+**À la Justice de paix du canton de Genève — Autorité de conciliation civile**  
 Rue de l’Athénée 6-8, 1205 Genève  
 Case postale 3736, 1211 Genève 3, Suisse
 
@@ -134,7 +134,7 @@ Art. 135(2) CO is invoked for interruption only as to claims that remain unbarre
 
 ### IV. Procedural requests
 
-The Applicant resides abroad and asks the authority to consider dispensing with personal attendance under Art. 204(3)(a) CPC and allowing representation by a duly authorised person. A separate power of attorney will be attached; settlement authority is limited to the Applicant’s express written instructions. Please advise any cost advance and payment details.
+The Applicant resides abroad and asks the authority to consider dispensing with personal attendance under Art. 204(3)(a) CPC and allowing representation by a duly authorised person. Since the Respondent is domiciled in France, Art. 199(2)(a) CPC permits the Applicant unilaterally to waive conciliation and bring the action directly before the competent court. The Applicant nevertheless elects conciliation in this request in order to seek an early settlement and an interruptive procedural act, subject to the authority's jurisdiction and admissibility. A separate power of attorney will be attached; settlement authority is limited to the Applicant’s express written instructions. Please advise any cost advance and payment details.
 
 **Place/date:** [ ]  
 **Signature:** [handwritten or valid QES]
@@ -154,3 +154,9 @@ The Applicant resides abroad and asks the authority to consider dispensing with 
 
 ## Secure-channel correction — verified 22 December 2026
 Geneva's official judiciary page lists **tpi.securise@justice.ge.ch** for secure electronic communications to the Tribunal de première instance. This address is intended for secure exchange and should be selected as the recipient in PrivaSphere only if the platform recognises it and the submission instructions for this specific conciliation authority confirm acceptance. Do not send an ordinary email. Official source: https://justice.ge.ch/fr/contenu/communication-electronique. This channel point does not cure the unresolved Geneva jurisdiction question described above.
+
+
+## Critical correction to recipient and procedure — 22 December 2026
+The Geneva judiciary's official secure-communication directory lists **jp@justice.ge.ch** for the **Justice de paix**, and **tpi.securise@justice.ge.ch** for the Tribunal de première instance. For an ordinary civil conciliation request, address the filing to the **Justice de paix / civil conciliation authority**, not to the TPI merely because that court hears civil merits. The official general contacts page lists Tribunal civil/TPI at Rue de l'Athénée 6-8, but it does not establish that this is the Justice de paix's postal registry address. Confirm the Justice de paix's exact postal address and filing desk before sending paper. Secure email addresses are for secure communications only; use PrivaSphere only if it recognises jp@justice.ge.ch and the authority confirms acceptance of formal filings by that method.
+The CPC Art. 199(2)(a) option is important: because ARKEA DIRECT BANK is domiciled in France, the claimant may unilaterally waive conciliation and bring an action directly before the competent court. The claimant may nevertheless elect conciliation; the request must clearly say so. This choice should be made deliberately because the aim here is an Art. 135(2) CO interruptive filing, not an unnecessary delay.
+Official sources: https://justice.ge.ch//fr/contenu/communication-electronique ; https://justice.ge.ch/justice/fr/contenu/contacts-et-acces ; https://www.fedlex.admin.ch/redirect/rs/272/en.
