@@ -19,19 +19,21 @@ Case postale 3736, 1211 Genève 3, Suisse
 
 **Valeur litigieuse :** prétentions non chiffrées au sens de l’art. 85 al. 1 CPC, dans la mesure où ses conditions sont réunies. **Valeur minimale provisoire : CHF 500'000.** Ce minimum conservateur est inférieur à la valeur documentée des seuls titres du compte 137398 au 1er octobre 2019 (EUR 635'443.23), sans inclure les espèces de EUR 105'298.63, les autres références de comptes Strateo identifiées en 2016, les revenus, les opérations ultérieures ou les pertes consécutives. Il ne constitue ni un plafond ni une reconnaissance de la valeur définitive. Le montant final dépendra du rapprochement des comptes, des inventaires de sortie et d'entrée et des opérations détenus par la défenderesse et Saxo. Le requérant se réserve la quantification selon l'art. 85 al. 2 CPC après production complète des pièces.
 
-### I. Conclusions
+### I. Conclusions proposées à la conciliation
 
-1. Ordonner à la défenderesse de rendre compte de manière complète, détaillée et vérifiable de la relation Strateo du requérant, notamment du compte de trading n° 137398, depuis son ouverture et jusqu’au transfert effectif des avoirs à Saxo, en indiquant tous les titres et espèces, ISIN, quantités, valeurs, ordres, achats, ventes, transferts, frais, opérations sur titres, dividendes, distributions, conversions de devises, produits de réalisation et leur destination.
+Le requérant demande à la défenderesse de convenir des engagements de règlement suivants. La Justice de paix est saisie pour tenter une conciliation; les points ci-dessous ne prétendent pas conférer à l'autorité de conciliation le pouvoir de rendre immédiatement un jugement coercitif au fond.
+
+1. La défenderesse s'engagera à fournir une reddition de comptes de manière complète, détaillée et vérifiable de la relation Strateo du requérant, notamment du compte de trading n° 137398, depuis son ouverture et jusqu’au transfert effectif des avoirs à Saxo, en indiquant tous les titres et espèces, ISIN, quantités, valeurs, ordres, achats, ventes, transferts, frais, opérations sur titres, dividendes, distributions, conversions de devises, produits de réalisation et leur destination.
 
 2. Ordonner la remise du dossier client complet et de toutes les pièces relatives à cette relation, notamment les relevés, inventaires de migration/transfert, confirmations d’ordres et d’exécution, justificatifs de vente, versions des conditions générales et documents contractuels invoqués, communications adressées au requérant avec preuves d’envoi, de remise, de retour et adresses utilisées, ainsi que les journaux techniques disponibles relatifs à la transmission des données, à l’accès et aux opérations réalisées.
 
-3. Ordonner la restitution des titres, espèces, produits et revenus appartenant au requérant qui seraient encore détenus ou dus par la défenderesse, ou leur transfert à un compte désigné par le requérant.
+3. La défenderesse s'engagera à restituer des titres, espèces, produits et revenus appartenant au requérant qui seraient encore détenus ou dus par la défenderesse, ou leur transfert à un compte désigné par le requérant.
 
-4. Condamner la défenderesse à réparer le dommage résultant de ses propres manquements contractuels ou légaux, dans la mesure où ceux-ci seront établis, notamment toute perte d’actifs, de produits ou de revenus imputable à des opérations non autorisées ou irrégulières, à chiffrer après reddition des comptes. Les prétentions et leur montant définitif sont réservés après production des pièces et expertise éventuelle.
+4. La défenderesse s'engagera à réparer le dommage résultant de ses propres manquements contractuels ou légaux, dans la mesure où ceux-ci seront établis, notamment toute perte d’actifs, de produits ou de revenus imputable à des opérations non autorisées ou irrégulières, à chiffrer après reddition des comptes. Les prétentions et leur montant définitif sont réservés après production des pièces et expertise éventuelle.
 
-5. Réserver expressément les prétentions complémentaires contre toute autre entité dont la responsabilité propre serait établie par les pièces, sans demander dans la présente procédure une condamnation solidaire de Saxo Bank (Schweiz) AG qui n’est pas partie défenderesse à cette requête.
+5. Les prétentions complémentaires contre toute autre entité dont la responsabilité propre serait établie par les pièces, sans demander dans la présente procédure une condamnation solidaire de Saxo Bank (Schweiz) AG qui n’est pas partie défenderesse à cette requête.
 
-6. Mettre les frais et dépens à la charge de la défenderesse.
+6. Les frais et dépens seront réglés conformément au droit applicable.
 
 ### II. Exposé des faits
 
@@ -102,7 +104,7 @@ Le dossier de l'Ombudsman A-003258S, la liquidation de décembre 2023 et les dem
 
 **To:** Geneva Court of First Instance — Civil Conciliation Authority, Rue de l’Athénée 6-8, 1205 Geneva / PO Box 3736, 1211 Geneva 3, Switzerland.
 
-**Applicant:** Eric Arnout Kleinjan, [date of birth], [full current address], Andorra.
+**Applicant:** Eric Arnout Kleinjan, born 11 February 1967, Carretera General 2, Edif. La Pleta de Soldeu, Esc. D, 5-4, AD100 Soldeu, Andorra.
 
 **Respondent:** ARKEA DIRECT BANK, French public limited company, SIREN 384 288 890, registered office Tour Trinity, 1B Place de la Défense, 92400 Courbevoie, France, formerly operating the Swiss Geneva branch “Strateo” at rue de Chantepoulet 25, 1201 Geneva. The former branch is identified as the historic establishment, not as a separate currently active legal person.
 
@@ -110,19 +112,21 @@ Le dossier de l'Ombudsman A-003258S, la liquidation de décembre 2023 et les dem
 
 **Value in dispute:** Unquantified claims under Art. 85(1) CPC insofar as its conditions are met. **Provisional minimum: CHF 500,000.** This conservative floor is below the documented value of the securities alone in trading account 137398 on 1 October 2019 (EUR 635,443.23), excluding cash of EUR 105,298.63, other Strateo account references identified in 2016, income, later transactions and consequential loss. It is not a cap or admission of final value. Final quantification depends on the account reconciliation and exit/entry inventories held by the Respondent and Saxo.
 
-### I. Relief sought
+### I. Proposed terms of settlement
 
-1. Order the Respondent to provide a complete, detailed and verifiable account of the Applicant’s Strateo relationship, in particular trading account no. 137398, from opening until the assets were effectively transferred to Saxo, identifying all securities and cash, ISINs, quantities, values, orders, purchases, sales, transfers, fees, corporate actions, dividends, distributions, FX conversions, realised proceeds and their destination.
+The Applicant asks the Respondent to agree to the following settlement undertakings. The Justice de paix is seized to attempt conciliation; the following terms do not purport to ask the conciliation authority to issue an immediate coercive judgment on the merits.
 
-2. Order production of the complete client file and all supporting documents, including statements, migration/transfer inventories, order and execution confirmations, sale records, versions of terms and contractual documents relied upon, notices to the Applicant with dispatch, delivery, return and address records, and available technical logs relating to data transmission, access and transactions.
+1. The Respondent shall undertake to provide a complete, detailed and verifiable account of the Applicant’s Strateo relationship, in particular trading account no. 137398, from opening until the assets were effectively transferred to Saxo, identifying all securities and cash, ISINs, quantities, values, orders, purchases, sales, transfers, fees, corporate actions, dividends, distributions, FX conversions, realised proceeds and their destination.
 
-3. Order restitution or transfer to an account designated by the Applicant of all securities, cash, proceeds and income belonging to him that remain held or owed by the Respondent.
+2. The Respondent shall undertake to produce the complete client file and all supporting documents, including statements, migration/transfer inventories, order and execution confirmations, sale records, versions of terms and contractual documents relied upon, notices to the Applicant with dispatch, delivery, return and address records, and available technical logs relating to data transmission, access and transactions.
 
-4. Order the Respondent to compensate loss caused by its own contractual or legal breaches, insofar as established, including asset, proceeds or income losses attributable to unauthorised or irregular transactions, to be quantified after accounting.
+3. The Respondent shall undertake to restore or transfer to an account designated by the Applicant of all securities, cash, proceeds and income belonging to him that remain held or owed by the Respondent.
 
-5. Expressly reserve further claims against any other entity whose own liability is established by the records. This request does not seek a joint and several order against Saxo, which is not a respondent in this proceeding.
+4. The Respondent shall undertake to compensate loss caused by its own contractual or legal breaches, insofar as established, including asset, proceeds or income losses attributable to unauthorised or irregular transactions, to be quantified after accounting.
 
-6. Costs and party compensation against the Respondent.
+5. The Applicant expressly reserves further claims against any other entity whose own liability is established by the records. This request does not seek a joint and several order against Saxo, which is not a respondent in this proceeding.
+
+6. Costs and party compensation shall be dealt with in accordance with applicable law.
 
 ### II. Facts
 
