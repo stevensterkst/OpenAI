@@ -6,8 +6,8 @@
 ## A. French filing text
 
 **À la Justice de paix du canton de Genève — Autorité de conciliation civile**  
-Rue de l’Athénée 6-8, 1205 Genève  
-Case postale 3736, 1211 Genève 3, Suisse
+Destinataire électronique sécurisé PrivaSphere : « Justice de paix — jp@justice.ge.ch » (envoi eGov enregistré).  
+Adresse postale de dépôt : à confirmer directement auprès de la Justice de paix avant tout envoi papier; ne pas substituer l'adresse du Tribunal de première instance sans confirmation.
 
 ### REQUÊTE DE CONCILIATION (art. 202 CPC)
 
@@ -102,7 +102,7 @@ Le dossier de l'Ombudsman A-003258S, la liquidation de décembre 2023 et les dem
 
 ## B. English working translation — NOT FOR FILING
 
-**To:** Geneva Court of First Instance — Civil Conciliation Authority, Rue de l’Athénée 6-8, 1205 Geneva / PO Box 3736, 1211 Geneva 3, Switzerland.
+**To:** Justice de paix of the Canton of Geneva — Civil Conciliation Authority. Secure PrivaSphere recipient: “Justice de paix — jp@justice.ge.ch” (registered eGov delivery). The Justice de paix postal filing address must be confirmed with that authority; do not substitute the TPI address without confirmation.
 
 **Applicant:** Eric Arnout Kleinjan, born 11 February 1967, Carretera General 2, Edif. La Pleta de Soldeu, Esc. D, 5-4, AD100 Soldeu, Andorra.
 
