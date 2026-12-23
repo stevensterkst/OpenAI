@@ -1,5 +1,5 @@
 # K2 — ARKEA DIRECT BANK — requête de conciliation (FR) / English translation
-**Version:** 22 December 2026 — conditional working draft. French is the filing language for Geneva; the English version is for review only.
+**Version:** 23 December 2026 — substantively revised working draft. French is the filing language for Geneva; the English version is for review only. French is the filing language for Geneva; the English version is for review only.
 
 > **Jurisdiction warning:** the Geneva Strateo branch is a former establishment, reportedly radiated in 2023. The current French legal entity is ARKEA DIRECT BANK, SIREN 384 288 890, registered office Tour Trinity, 1B Place de la Défense, 92400 Courbevoie. The Geneva venue must not be assumed merely because Strateo once operated in Geneva. A Swiss lawyer must verify whether the Geneva branch venue under Art. 12 CPC remains available for claims arising from its historic operations, or whether the claim must be brought in France. Do not file this draft in Geneva until that point is confirmed. An optional conciliation request against a foreign-domiciled defendant under Art. 199(2)(a) CPC also requires a deliberate procedural decision; it should not be used as a substitute for confirming the competent court.
 
@@ -11,13 +11,13 @@ Case postale 3736, 1211 Genève 3, Suisse
 
 ### REQUÊTE DE CONCILIATION (art. 202 CPC)
 
-**Requérant :** Eric Arnout Kleinjan, [date de naissance], [adresse complète actuelle], Andorre ; [courriel confirmé].
+**Requérant :** Eric Arnout Kleinjan, né le 11 février 1967, Carretera General 2, Edif. La Pleta de Soldeu, Esc. D, 5-4, AD100 Soldeu, Andorre.
 
 **Partie défenderesse :** ARKEA DIRECT BANK, société anonyme de droit français, SIREN 384 288 890, siège social : Tour Trinity, 1B Place de la Défense, 92400 Courbevoie, France, anciennement exploitant la succursale suisse « Strateo » à Genève, rue de Chantepoulet 25, 1201 Genève (succursale historique ; ne pas la désigner comme une personne morale distincte actuellement active).
 
 **Objet :** reddition de comptes, restitution et réparation du dommage liés à la relation bancaire et de négoce Strateo, à la conservation des avoirs avant leur migration vers Saxo Bank (Schweiz) AG et aux opérations effectuées avant et lors de cette migration.
 
-**Valeur litigieuse :** prétentions non chiffrées au sens de l’art. 85 al. 1 CPC, sous réserve de ses conditions. Valeur minimale provisoire : CHF [MONTANT À FIXER ET JUSTIFIER AVANT DÉPÔT]. Cette valeur minimale n’est pas un plafond. Le montant définitif sera précisé après reddition complète des comptes et communication des pièces. Une valeur minimale purement spéculative ne doit pas être indiquée.
+**Valeur litigieuse :** prétentions non chiffrées au sens de l’art. 85 al. 1 CPC, dans la mesure où ses conditions sont réunies. **Valeur minimale provisoire : CHF 500'000.** Ce minimum conservateur est inférieur à la valeur documentée des seuls titres du compte 137398 au 1er octobre 2019 (EUR 635'443.23), sans inclure les espèces de EUR 105'298.63, les autres références de comptes Strateo identifiées en 2016, les revenus, les opérations ultérieures ou les pertes consécutives. Il ne constitue ni un plafond ni une reconnaissance de la valeur définitive. Le montant final dépendra du rapprochement des comptes, des inventaires de sortie et d'entrée et des opérations détenus par la défenderesse et Saxo. Le requérant se réserve la quantification selon l'art. 85 al. 2 CPC après production complète des pièces.
 
 ### I. Conclusions
 
@@ -35,23 +35,28 @@ Case postale 3736, 1211 Genève 3, Suisse
 
 ### II. Exposé des faits
 
-1. Le requérant était client de Strateo, service exploité par la succursale genevoise d’Arkéa Direct Bank SA, sise historiquement rue de Chantepoulet 25, 1201 Genève. Le compte de trading n° 137398 figure dans les documents historiques du requérant.
+Les références 262668 et 261356 du formulaire de 2016 ne doivent pas être fusionnées avec le compte 137398 sans preuve; la table de correspondance doit être demandée à la défenderesse.
 
-2. Le relevé de portefeuille du 1er octobre 2019 relatif au compte 137398 fait apparaître une valeur totale de EUR 740'741.86, composée de titres pour EUR 635'443.23 et d’espèces pour EUR 105'298.63. Il s’agit d’une valeur historique documentée, non d’une valorisation du portefeuille en 2026 ni d’un calcul définitif du dommage.
 
-3. Strateo a adressé au requérant des courriels les 4 janvier, 18 février, 19 février et 26 février 2021 ainsi que le 4 mars 2021 au sujet de la reprise/migration, des nouvelles conditions tarifaires et des conditions contractuelles de Saxo. L’existence de ces courriels est reconnue. Restent litigieux et doivent être vérifiés : leur contenu complet et leurs annexes/liens, l’information concrète donnée sur le sort des avoirs individuels, le délai et les moyens réels de s’opposer ou de transférer les actifs, ainsi que la preuve de remise et l’effet juridique de ces communications dans le cas du requérant.
+1. Le requérant était client de Strateo, établissement exploité à Genève par la succursale suisse d’ARKEA DIRECT BANK (auparavant dans la chaîne de sociétés du groupe Keytrade). Le formulaire Strateo de changement d’adresse signé le 18 novembre 2016 identifie notamment les références 262668 (compte de trading 262668-89) et 261356 (compte de trading 261356-38). Un relevé Strateo du 1er octobre 2019 porte le numéro de compte de trading 137398. Le requérant ne prétend pas que ces trois références correspondent nécessairement à trois comptes distincts; il demande à la défenderesse de produire la table de correspondance et l’historique complet.
 
-4. Le requérant conteste avoir donné un ordre de vente des titres concernés ou avoir consenti à une liquidation dépourvue de base contractuelle valable. Il demande donc la traçabilité instrument par instrument des actifs transférés, vendus ou convertis, avec dates, quantités, cours, frais, fondement contractuel et destination des produits.
+2. Le 18 novembre 2016, le requérant a adressé à Strateo une demande relative au changement d'adresse et au justificatif de domicile. Le 22 novembre 2016, Sarah Gandor, de Strateo Customer Care, a répondu qu'un document pourrait être utilisé comme justificatif de résidence une fois complété. Le 30 décembre 2016, le requérant a envoyé à Strateo (info@strateo.ch) sa nouvelle adresse en Andorre et un justificatif. Ces pièces établissent que l'adresse andorrane a été communiquée à Strateo; la défenderesse doit produire l'historique des données client et montrer comment cette adresse a été traitée et transmise.
 
-5. Les données détaillées de migration, de conservation, d’ordres, de transactions, de ventes, de frais et de transfert sont principalement détenues par les établissements concernés. Sans ces données, le requérant ne peut établir le rapprochement complet entre le portefeuille historique, les actifs effectivement transmis à Saxo et les éventuelles opérations intervenues avant le transfert.
+3. Le relevé de portefeuille du 1er octobre 2019 relatif au compte 137398 fait apparaître une valeur totale de EUR 740'741.86, composée de titres pour EUR 635'443.23 et d’espèces pour EUR 105'298.63. Il s’agit d’une valeur historique documentée, non d’une valorisation du portefeuille en 2026 ni d’un calcul définitif du dommage.
 
-6. Le requérant avait communiqué à Strateo une adresse en Andorre dans un courriel du 30 décembre 2016, après un échange du 22 novembre 2016 au cours duquel Strateo avait indiqué qu’un document pouvait être utilisé comme justificatif de domicile. Les pièces correspondantes sont proposées en annexes.
+4. Strateo a adressé au requérant des courriels les 4 janvier, 18 février, 19 février et 26 février 2021 ainsi que le 4 mars 2021 au sujet de la reprise/migration, des nouvelles conditions tarifaires et des conditions contractuelles de Saxo. L’existence de ces courriels est reconnue. Restent litigieux et doivent être vérifiés : leur contenu complet et leurs annexes/liens, l’information concrète donnée sur le sort des avoirs individuels, le délai et les moyens réels de s’opposer ou de transférer les actifs, ainsi que la preuve de remise et l’effet juridique de ces communications dans le cas du requérant.
 
-7. La reprise de la clientèle Strateo par Saxo a été annoncée en 2021 par plusieurs communications électroniques adressées au requérant. Le requérant ne fonde donc pas sa demande sur l’affirmation qu’aucune communication n’aurait jamais été envoyée. Il soutient que la portée, la suffisance, l’effectivité et les conséquences de ces communications, ainsi que le traitement effectif de ses avoirs, doivent être établis par la production du dossier complet.
+5. Le requérant conteste avoir donné un ordre de vente des titres concernés ou avoir consenti à une liquidation dépourvue de base contractuelle valable. Il demande donc la traçabilité instrument par instrument des actifs transférés, vendus ou convertis, avec dates, quantités, cours, frais, fondement contractuel et destination des produits.
 
-8. La présente requête vise les actes et omissions propres d’ARKEA DIRECT BANK dans l’exploitation historique de Strateo, la tenue des comptes, la conservation et la transmission des avoirs et des données, jusqu’au transfert effectif. Elle ne prétend pas attribuer automatiquement à ARKEA les obligations propres de Saxo après la migration.
+6. Les données détaillées de migration, de conservation, d’ordres, de transactions, de ventes, de frais et de transfert sont principalement détenues par les établissements concernés. Sans ces données, le requérant ne peut établir le rapprochement complet entre le portefeuille historique, les actifs effectivement transmis à Saxo et les éventuelles opérations intervenues avant le transfert.
 
-9. Faute de disposer des documents détenus par la défenderesse, le requérant ne peut chiffrer définitivement ses prétentions. Il sollicite une prétention non chiffrée dans la mesure permise par l’art. 85 CPC et se réserve de la chiffrer après communication complète des pièces.
+7. Le requérant avait communiqué à Strateo une adresse en Andorre dans un courriel du 30 décembre 2016, après un échange du 22 novembre 2016 au cours duquel Strateo avait indiqué qu’un document pouvait être utilisé comme justificatif de domicile. Les pièces correspondantes sont proposées en annexes.
+
+8. La reprise de la clientèle Strateo par Saxo a été annoncée en 2021 par plusieurs communications électroniques adressées au requérant. Le requérant ne fonde donc pas sa demande sur l’affirmation qu’aucune communication n’aurait jamais été envoyée. Il soutient que la portée, la suffisance, l’effectivité et les conséquences de ces communications, ainsi que le traitement effectif de ses avoirs, doivent être établis par la production du dossier complet.
+
+9. La présente requête vise les actes et omissions propres d’ARKEA DIRECT BANK dans l’exploitation historique de Strateo, la tenue des comptes, la conservation et la transmission des avoirs et des données, jusqu’au transfert effectif. Elle ne prétend pas attribuer automatiquement à ARKEA les obligations propres de Saxo après la migration.
+
+10. Faute de disposer des documents détenus par la défenderesse, le requérant ne peut chiffrer définitivement ses prétentions. Il sollicite une prétention non chiffrée dans la mesure permise par l’art. 85 CPC et se réserve de la chiffrer après communication complète des pièces.
 
 ### III. Droit et compétence — sous réserve de vérification
 
@@ -63,17 +68,30 @@ L’art. 135 ch. 2 CO est invoqué pour l’interruption de la prescription uniq
 
 Le requérant étant domicilié à l’étranger, il demande que soit examinée la possibilité d’être dispensé de comparaître personnellement conformément à l’art. 204 al. 3 let. a CPC et de se faire représenter par une personne dûment mandatée. Une procuration séparée sera produite ; le pouvoir de transiger sera limité aux instructions écrites expresses du requérant.
 
-Le requérant demande que les communications soient adressées à son adresse complète confirmée et, dans la mesure admise, par voie électronique. Il demande l’indication du montant et des modalités de toute avance de frais.
+Le requérant demande que les communications soient adressées à son adresse complète indiquée en tête et, dans la mesure admise, par le canal électronique sécurisé utilisé pour le dépôt. Il demande l’indication du montant et des modalités de toute avance de frais.
 
-### V. Pièces (numéroter uniquement les pièces effectivement jointes)
+### V. Bordereau des pièces — K2
 
-1. Relevé Strateo du 1er octobre 2019, compte 137398.
-2. Courriel du 30 décembre 2016 à Strateo avec justificatif d’adresse.
-3. Courriel de Strateo du 22 novembre 2016.
-4. Courriels Strateo des 4 janvier, 18 février, 19 février et 26 février 2021.
-5. Courriel du 4 mars 2021 et conditions générales Saxo jointes.
-6. Correspondance relative aux ordres, ventes, migration et demandes de reddition de comptes.
-7. Historique des transactions et inventaire des actifs à rapprocher.
+Les pièces doivent être numérotées comme suit dans le paquet réellement déposé. Les pièces marquées « à extraire » ne doivent pas être présentées comme jointes tant que le fichier correspondant n'a pas été créé et contrôlé.
+
+| Pièce | Document | Objet de preuve | État matériel |
+|---|---|---|---|
+| K2-01 | Formulaire Strateo de changement d'adresse signé le 18 novembre 2016 | Relation Strateo, adresses et références 262668 / 261356 | PDF original dans le dossier combiné SWQ-L; extraire la page complète |
+| K2-02 | Courriel Strateo du 22 novembre 2016 de Sarah Gandor | Acceptation de principe du justificatif de domicile | Présent dans le PDF combiné; exporter l'original .eml si disponible |
+| K2-03 | Courriel du requérant à info@strateo.ch du 30 décembre 2016 avec justificatif | Transmission de l'adresse andorrane | Courriel et pièce jointe dans le PDF combiné; extraire |
+| K2-04 | Relevé Strateo du 1er octobre 2019, compte 137398 | Valeur EUR 740'741.86, titres EUR 635'443.23, espèces EUR 105'298.63 | PDF existant : positions-137398-end3Trim2019 1.10.19 (in EUR 636K +105K cash=741K).pdf |
+| K2-05 | Historique des transactions Strateo 2018/2019 | Mouvements, coupons, frais et conversions | PDF existant : Strateo cum. 2018 all transactions in chronological order USD-EUR-CHF (EUR valuation)(check 30.9.19, Strateo _ Private.pdf).pdf |
+| K2-06 | Annonce Strateo–Saxo de décembre 2020 et annonce publique de la transaction | Annonce de l'opération, non preuve de l'inventaire individuel | Courriel/publication à extraire |
+| K2-07 | Courriel Strateo du 4 janvier 2021 avec Welcome Letter_Saxo_EN.pdf | Notice individuelle et contenu de la lettre de bienvenue | Original Gmail et pièce jointe à exporter |
+| K2-08 | Courriels des 18 et 19 février 2021 | Notice et clarification des nouveaux arrangements | Originaux .eml à exporter |
+| K2-09 | Courriel du 26 février 2021 avec 2021_Pricing Letter_EN.pdf | Conditions tarifaires annoncées | Original et pièce jointe à exporter |
+| K2-10 | Courriel du 4 mars 2021 avec SAXO GTC EN.pdf | Conditions générales Saxo transmises | Original et pièce jointe à exporter |
+| K2-11 | Documents de clôture/transfert effectif au 1er avril 2021, inventaire de sortie et preuve de remise | Date et périmètre du transfert | À obtenir d'ARKEA et inventaire miroir de Saxo |
+| K2-12 | Extrait historique certifié Zefix/FOSC de Strateo Genève CHE-114.731.197 | Statut, activité et radiation de la succursale | À obtenir pour confirmer le for |
+| K2-13 | Extrait officiel français actuel d'ARKEA DIRECT BANK, SIREN 384 288 890 | Identité, siège et adresse de signification | À joindre sous forme officielle datée |
+| K2-14 | Correspondance de demandes de documents adressées à Strateo/Arkéa avant transfert | Demandes et connaissance du différend | À extraire si un original identifiable existe |
+
+Le dossier de l'Ombudsman A-003258S, la liquidation de décembre 2023 et les demandes de transfert/KYC de 2026 concernent principalement K1 contre Saxo; ils ne sont pas présentés comme preuve directe de faute d'ARKEA.
 
 [Lieu], le [date]  
 [Signature manuscrite ou QES valable]
@@ -90,7 +108,7 @@ Le requérant demande que les communications soient adressées à son adresse co
 
 **Subject:** Accounting, restitution and damages relating to the Strateo banking/trading relationship, custody of assets before migration to Saxo Bank (Schweiz) AG and operations before and during that migration.
 
-**Value in dispute:** Unquantified claims under Art. 85(1) CPC insofar as its conditions are met. Provisional minimum CHF [MUST BE SET AND JUSTIFIED BEFORE FILING]. This is not a cap; final quantification is reserved until complete accounting and disclosure. Do not state a speculative minimum.
+**Value in dispute:** Unquantified claims under Art. 85(1) CPC insofar as its conditions are met. **Provisional minimum: CHF 500,000.** This conservative floor is below the documented value of the securities alone in trading account 137398 on 1 October 2019 (EUR 635,443.23), excluding cash of EUR 105,298.63, other Strateo account references identified in 2016, income, later transactions and consequential loss. It is not a cap or admission of final value. Final quantification depends on the account reconciliation and exit/entry inventories held by the Respondent and Saxo.
 
 ### I. Relief sought
 
@@ -108,23 +126,28 @@ Le requérant demande que les communications soient adressées à son adresse co
 
 ### II. Facts
 
-1. The Applicant was a client of Strateo, a service operated by the Geneva branch of Arkéa Direct Bank SA, historically at rue de Chantepoulet 25, 1201 Geneva. Historic records identify trading account no. 137398.
+The 2016 references 262668 and 261356 must not be conflated with trading account 137398 without proof; the Respondent must provide the account-number mapping.
 
-2. The 1 October 2019 portfolio statement for account 137398 records a total value of EUR 740,741.86, comprising securities of EUR 635,443.23 and cash of EUR 105,298.63. This is a documented historic value, not a 2026 valuation or final damages calculation.
 
-3. Strateo sent emails to the Applicant on 4 January, 18 February, 19 February and 26 February 2021 and 4 March 2021 about the takeover/migration, new pricing and Saxo contractual terms. Their existence is acknowledged. Their complete content and attachments/links, the concrete information given about individual assets, the actual time and means to object or transfer assets, and proof of delivery and legal effect in this individual case remain disputed and require disclosure.
+1. The Applicant was a client of Strateo, an establishment operated in Geneva by ARKEA DIRECT BANK’s Swiss branch (formerly within the Keytrade corporate chain). The Strateo address-change form signed on 18 November 2016 identifies references 262668 (trading account 262668-89) and 261356 (trading account 261356-38). A Strateo statement dated 1 October 2019 bears trading account number 137398. The Applicant does not assert that these three references necessarily represent three separate accounts; he asks the Respondent to provide the account mapping and complete history.
 
-4. The Applicant denies instructing sales of the securities or consenting to liquidation without a valid contractual basis. He seeks instrument-by-instrument tracing of assets transferred, sold or converted, with dates, quantities, prices, fees, contractual basis and destination of proceeds.
+2. On 18 November 2016 the Applicant contacted Strateo about changing his address and acceptable proof of residence. On 22 November 2016 Sarah Gandor of Strateo Customer Care replied that a document could be used as proof of residence once completed. On 30 December 2016 the Applicant emailed his new Andorran address and supporting document to Strateo at info@strateo.ch. These records establish that the Andorran address was communicated to Strateo; the Respondent must produce the client-data history and show how the address was recorded and transmitted.
 
-5. Detailed migration, custody, order, transaction, sale, fee and transfer data are principally held by the institutions. Without those records, the Applicant cannot reconcile the historic portfolio with the assets actually transferred to Saxo and any operations before transfer.
+3. The 1 October 2019 portfolio statement for account 137398 records a total value of EUR 740,741.86, comprising securities of EUR 635,443.23 and cash of EUR 105,298.63. This is a documented historic value, not a 2026 valuation or final damages calculation.
 
-6. The Applicant had provided Strateo with an Andorran address in an email dated 30 December 2016, following an exchange on 22 November 2016 in which Strateo said a document could be used as proof of residence. The relevant correspondence is listed as exhibits.
+4. Strateo sent emails to the Applicant on 4 January, 18 February, 19 February and 26 February 2021 and 4 March 2021 about the takeover/migration, new pricing and Saxo contractual terms. Their existence is acknowledged. Their complete content and attachments/links, the concrete information given about individual assets, the actual time and means to object or transfer assets, and proof of delivery and legal effect in this individual case remain disputed and require disclosure.
 
-7. The takeover of Strateo clients by Saxo was announced in 2021 through several emails addressed to the Applicant. The Applicant therefore does not base this request on the claim that no communication was ever sent. He submits that the scope, sufficiency, effectiveness and consequences of those communications, and the actual treatment of his assets, must be established through the complete file.
+5. The Applicant denies instructing sales of the securities or consenting to liquidation without a valid contractual basis. He seeks instrument-by-instrument tracing of assets transferred, sold or converted, with dates, quantities, prices, fees, contractual basis and destination of proceeds.
 
-8. This request concerns ARKEA DIRECT BANK’s own acts and omissions in the historic operation of Strateo, account keeping, custody and transmission of assets and data up to effective transfer. It does not automatically attribute Saxo’s post-migration obligations to ARKEA.
+6. Detailed migration, custody, order, transaction, sale, fee and transfer data are principally held by the institutions. Without those records, the Applicant cannot reconcile the historic portfolio with the assets actually transferred to Saxo and any operations before transfer.
 
-9. The Applicant cannot finally quantify the claims without the Respondent’s records. He seeks unquantified relief under Art. 85 CPC insofar as permitted and reserves quantification after full disclosure.
+7. The Applicant had provided Strateo with an Andorran address in an email dated 30 December 2016, following an exchange on 22 November 2016 in which Strateo said a document could be used as proof of residence. The relevant correspondence is listed as exhibits.
+
+8. The takeover of Strateo clients by Saxo was announced in 2021 through several emails addressed to the Applicant. The Applicant therefore does not base this request on the claim that no communication was ever sent. He submits that the scope, sufficiency, effectiveness and consequences of those communications, and the actual treatment of his assets, must be established through the complete file.
+
+9. This request concerns ARKEA DIRECT BANK’s own acts and omissions in the historic operation of Strateo, account keeping, custody and transmission of assets and data up to effective transfer. It does not automatically attribute Saxo’s post-migration obligations to ARKEA.
+
+10. The Applicant cannot finally quantify the claims without the Respondent’s records. He seeks unquantified relief under Art. 85 CPC insofar as permitted and reserves quantification after full disclosure.
 
 ### III. Law and jurisdiction — subject to verification
 
