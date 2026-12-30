@@ -1,10 +1,7 @@
 @echo off
 setlocal
 title SCRCPY Wireless Phones
-set "ROOT=%~dp0"
-rem Remove the trailing backslash before passing the path as a quoted argument.
-rem A trailing backslash can escape the closing quote in Windows argument parsing.
-if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
+for %%I in ("%~dp0.") do set "ROOT=%%~fI"
 set "POWERSHELL=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 
 echo.
