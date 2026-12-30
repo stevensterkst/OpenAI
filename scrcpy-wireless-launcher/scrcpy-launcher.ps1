@@ -35,6 +35,23 @@ function Resolve-Executable {
     return $null
 }
 
+function Test-TcpEndpoint {
+    param([string]$Endpoint, [int]$TimeoutMs = 1800)
+    $parts = $Endpoint -split ':'
+    if ($parts.Count -ne 2) { return $false }
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+        $async = $client.BeginConnect($parts[0], [int]$parts[1], $null, $null)
+        if (-not $async.AsyncWaitHandle.WaitOne($TimeoutMs, $false)) { return $false }
+        $client.EndConnect($async)
+        return $client.Connected
+    } catch {
+        return $false
+    } finally {
+        $client.Close()
+    }
+}
+
 try {
     Write-Log '============================================================'
     Write-Log 'SCRCPY launcher started. This run records diagnostics persistently.'
@@ -67,16 +84,16 @@ try {
     $serverOutput = @(& $adb start-server 2>&1)
     foreach ($line in $serverOutput) { Write-Log "ADB SERVER: $line" }
 
-    # mDNS advertisements are asynchronous after the ADB server starts.
-    # Poll instead of reading once (the old implementation often ran too early).
+    # mDNS is only discovery. Verify the advertised TCP endpoint before asking ADB
+    # to connect, and keep refreshing discovery while a phone wakes/re-advertises.
     $endpoints = @()
-    $deadline = (Get-Date).AddSeconds(15)
+    $reachableEndpoints = @()
+    $deadline = (Get-Date).AddSeconds(20)
     $poll = 0
+    Write-Log 'Discovering phones and checking actual TCP reachability (maximum 20 seconds)...'
     do {
         $poll++
         $mdnsOutput = @(& $adb mdns services 2>&1)
-        if ($poll -eq 1) { Write-Log 'Polling ADB mDNS for current wireless-debugging endpoints (maximum 15 seconds)...' }
-        foreach ($line in $mdnsOutput) { if ($poll -eq 1) { Write-Log "MDNS: $line" } }
         $found = @()
         foreach ($line in $mdnsOutput) {
             $serviceLine = [string]$line
@@ -85,17 +102,38 @@ try {
             if ($match.Success) { $found += $match.Groups['endpoint'].Value }
         }
         $endpoints = @($found | Sort-Object -Unique)
-        if ($endpoints.Count -gt 0) { break }
-        Start-Sleep -Seconds 1
+        if ($poll -eq 1 -or $endpoints.Count -gt 0) {
+            foreach ($line in $mdnsOutput) { Write-Log "MDNS: $line" }
+        }
+        foreach ($endpoint in $endpoints) {
+            if ($reachableEndpoints -contains $endpoint) { continue }
+            Write-Log "Testing TCP reachability to $endpoint ..."
+            if (Test-TcpEndpoint -Endpoint $endpoint) {
+                Write-Log "TCP PASS: $endpoint accepts connections."
+                $reachableEndpoints += $endpoint
+            } else {
+                Write-Log "TCP FAIL: $endpoint is not accepting TCP connections from this PC (stale advertisement, phone/network/firewall path, or Wireless Debugging listener unavailable)."
+            }
+        }
+        if ($reachableEndpoints.Count -gt 0) { break }
+        Start-Sleep -Seconds 2
     } while ((Get-Date) -lt $deadline)
 
-    if ($endpoints.Count -eq 0) {
-        Write-Log 'ERROR: ADB mDNS did not advertise any IPv4 _adb-tls-connect._tcp endpoint within 15 seconds.'
+    if ($reachableEndpoints.Count -eq 0) {
+        if ($endpoints.Count -eq 0) {
+            Write-Log 'ROOT CAUSE: No current ADB TLS endpoint was advertised by mDNS.'
+        } else {
+            Write-Log 'ROOT CAUSE: mDNS advertises a phone, but none of its advertised TCP ports is reachable from this PC. This is below scrcpy and cannot be repaired by changing scrcpy launch arguments.'
+            Write-Log 'PC IPv4 configuration:'
+            $ipConfig = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' })
+            foreach ($ip in $ipConfig) { Write-Log ("PC IPv4: " + $ip.IPAddress + " / prefix " + $ip.PrefixLength + " / interface " + $ip.InterfaceAlias) }
+            Write-Log 'Check that the phone is awake, Wireless Debugging is ON, both devices are on the same non-guest Wi-Fi, and the router does not isolate wireless clients.'
+        }
     } else {
-        foreach ($endpoint in $endpoints) {
+        foreach ($endpoint in $reachableEndpoints) {
             $connectedEndpoint = $false
             for ($attempt = 1; $attempt -le 3; $attempt++) {
-                Write-Log "Connecting to advertised ADB TLS endpoint $endpoint (attempt $attempt/3)..."
+                Write-Log "ADB TLS connect to $endpoint (attempt $attempt/3)..."
                 $connectOutput = @(& $adb connect $endpoint 2>&1)
                 foreach ($line in $connectOutput) { Write-Log ("ADB CONNECT " + $endpoint + ": " + $line) }
                 if (($connectOutput -join ' ') -match '(?i)connected to|already connected to') {
@@ -105,7 +143,7 @@ try {
                 Start-Sleep -Seconds 2
             }
             if (-not $connectedEndpoint) {
-                Write-Log "ERROR: ADB could not establish a connection to $endpoint after three attempts."
+                Write-Log "ROOT CAUSE: TCP is reachable at $endpoint, but ADB TLS authentication/handshake failed. Check the PC entry under Android Wireless Debugging > Paired devices; do not delete ADB keys automatically."
             }
         }
     }
