@@ -67,30 +67,50 @@ try {
     $serverOutput = @(& $adb start-server 2>&1)
     foreach ($line in $serverOutput) { Write-Log "ADB SERVER: $line" }
 
-    Write-Log 'Reading current ADB mDNS service advertisements...'
-    $mdnsOutput = @(& $adb mdns services 2>&1)
-    foreach ($line in $mdnsOutput) { Write-Log "MDNS: $line" }
-
+    # mDNS advertisements are asynchronous after the ADB server starts.
+    # Poll instead of reading once (the old implementation often ran too early).
     $endpoints = @()
-    foreach ($line in $mdnsOutput) {
-        $serviceLine = [string]$line
-        if ($serviceLine -notmatch '_adb-tls-connect\._tcp') { continue }
-        $match = [regex]::Match($serviceLine, '(?<endpoint>(?:\d{1,3}\.){3}\d{1,3}:\d+)')
-        if ($match.Success) { $endpoints += $match.Groups['endpoint'].Value }
-    }
-    $endpoints = @($endpoints | Sort-Object -Unique)
+    $deadline = (Get-Date).AddSeconds(15)
+    $poll = 0
+    do {
+        $poll++
+        $mdnsOutput = @(& $adb mdns services 2>&1)
+        if ($poll -eq 1) { Write-Log 'Polling ADB mDNS for current wireless-debugging endpoints (maximum 15 seconds)...' }
+        foreach ($line in $mdnsOutput) { if ($poll -eq 1) { Write-Log "MDNS: $line" } }
+        $found = @()
+        foreach ($line in $mdnsOutput) {
+            $serviceLine = [string]$line
+            if ($serviceLine -notmatch '_adb-tls-connect\._tcp') { continue }
+            $match = [regex]::Match($serviceLine, '(?<endpoint>(?:\d{1,3}\.){3}\d{1,3}:\d+)')
+            if ($match.Success) { $found += $match.Groups['endpoint'].Value }
+        }
+        $endpoints = @($found | Sort-Object -Unique)
+        if ($endpoints.Count -gt 0) { break }
+        Start-Sleep -Seconds 1
+    } while ((Get-Date) -lt $deadline)
 
     if ($endpoints.Count -eq 0) {
-        Write-Log 'WARNING: No IPv4 _adb-tls-connect._tcp endpoint was found in the current mDNS output.'
+        Write-Log 'ERROR: ADB mDNS did not advertise any IPv4 _adb-tls-connect._tcp endpoint within 15 seconds.'
     } else {
         foreach ($endpoint in $endpoints) {
-            Write-Log "Connecting to currently advertised ADB TLS endpoint $endpoint ..."
-            $connectOutput = @(& $adb connect $endpoint 2>&1)
-            foreach ($line in $connectOutput) { Write-Log ("ADB CONNECT " + $endpoint + ": " + $line) }
+            $connectedEndpoint = $false
+            for ($attempt = 1; $attempt -le 3; $attempt++) {
+                Write-Log "Connecting to advertised ADB TLS endpoint $endpoint (attempt $attempt/3)..."
+                $connectOutput = @(& $adb connect $endpoint 2>&1)
+                foreach ($line in $connectOutput) { Write-Log ("ADB CONNECT " + $endpoint + ": " + $line) }
+                if (($connectOutput -join ' ') -match '(?i)connected to|already connected to') {
+                    $connectedEndpoint = $true
+                    break
+                }
+                Start-Sleep -Seconds 2
+            }
+            if (-not $connectedEndpoint) {
+                Write-Log "ERROR: ADB could not establish a connection to $endpoint after three attempts."
+            }
         }
     }
 
-    Start-Sleep -Milliseconds 800
+    Start-Sleep -Seconds 2
     Write-Log 'Enumerating ADB devices after mDNS connection attempts...'
     $deviceLines = @(& $adb devices -l 2>&1)
     foreach ($line in $deviceLines) { Write-Log "ADB DEVICE: $line" }
