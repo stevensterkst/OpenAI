@@ -71,16 +71,15 @@ The only device-specific values in the current two-phone example are the Android
 
 The launcher discovers current `_adb-tls-connect._tcp` endpoints from `adb mdns services` on each run. It does not hard-code phone IP addresses, connection ports, pairing ports, or mDNS GUIDs. These values can change and must not be saved as permanent configuration.
 
-If discovery lists a phone but `adb connect` fails, discovery alone does not prove that the TLS ADB connection is authorized. Check the phone's **Developer options → Wireless debugging** screen and confirm:
+If discovery lists a phone but `adb connect` fails, discovery alone does not prove that the TLS ADB connection is authorized. The launcher now:
 
-1. Wireless debugging is enabled and the phone is on the same Wi-Fi network as the PC.
-2. The PC appears under **Paired devices**. The pairing port/code shown by **Pair device with pairing code** is separate from the current IP address/connection port shown on the main Wireless debugging screen.
-3. If the PC is already paired, toggle Wireless debugging off and on, then rerun the launcher so it discovers the current endpoint. Do not keep using an old port.
-4. If the PC is not paired, pair it once using the phone's current pairing screen and the pairing command documented by Android Platform-Tools. Pairing is a one-time authorization step; do not put pairing codes or ports into the launcher.
+1. Discovers **all** current `_adb-tls-connect._tcp` endpoints; it does not stop after finding the first phone.
+2. Retries current endpoints and checks both expected models independently (Moto G85 and Moto G54).
+3. If a model is still missing, asks whether this PC is already listed under that phone's **Paired devices**. If it is already paired, it does not needlessly pair again; it rediscovers the current endpoint. If it is not paired, it prompts for the phone's current pairing address and six-digit code.
+4. Never stores pairing codes, pairing ports, or changing ADB connection ports.
+5. Launches each phone only after ADB reports it as `device` and the model matches.
 
-The launcher prints warnings when ADB cannot connect to discovered endpoints and keeps device serial output separate so the batch file can reliably identify each model. It only launches a phone after `adb devices -l` reports it as `device` and its model matches.
-
-ADB Wireless Debugging must remain enabled. A launcher cannot connect to a phone whose Wireless Debugging service is off.
+**Android limitation:** Wireless debugging must be ON on the phone for its wireless ADB service to be available. Pairing is persistent authorization and normally does not need repeating, but Windows cannot remotely switch Android Wireless debugging ON after the phone has turned it off. Keep both phones on the same Wi-Fi network as the PC. The pairing port/code shown by **Pair device with pairing code** is separate from the current IP address/connection port shown on the main Wireless debugging screen.
 
 ## License
 
