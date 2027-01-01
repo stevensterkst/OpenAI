@@ -153,9 +153,9 @@ try {
             Write-Host 'If this PC is already listed under Paired devices, do NOT pair again; check that Wireless debugging is ON.'
             Write-Host 'If this PC is not listed under Paired devices, pair this phone now.'
             $answer = Read-Host 'Is this PC already listed under Paired devices? (Y/N)'
-            if ($answer -match '^(?i)y') {
+            if ($answer -match '(?i)^y') {
                 Write-Log ($target.Label + ': PC reportedly already paired; will rediscover without re-pairing.')
-            } elseif ($answer -match '^(?i)n') {
+            } elseif ($answer -match '(?i)^n') {
                 if (-not (Invoke-Pairing -AdbPath $adb -PhoneLabel $target.Label)) {
                     Write-Log ("Pairing did not complete for " + $target.Label + ".")
                 }
