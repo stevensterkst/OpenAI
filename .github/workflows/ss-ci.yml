@@ -1,9 +1,7 @@
 name: SS CI
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
 jobs:
   python:
     runs-on: ubuntu-latest
@@ -19,11 +17,11 @@ jobs:
         run: python -c "from ss_entry import APP, VERSION; routes={getattr(r,'path',None) for r in APP.routes if getattr(r,'path',None)}; required={'/','/console','/workspace','/system','/api/providers','/api/resources','/api/storage','/api/chats','/api/models','/api/chat','/api/auto-chat','/api/route','/api/workspace/scan','/api/workspace/extract','/api/workspace/duplicates','/api/workspace/context'}; missing=required-routes; assert VERSION == '0.8.4'; assert not missing, missing; print('SS v0.8.4 canonical Brain smoke test OK')"
 
   windows-shortcut-script-parse:
-    name: Windows shortcut script syntax
+    name: Windows PowerShell syntax validation
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Parse shortcut and mobile launcher PowerShell scripts
+      - name: Parse all launcher and shortcut PowerShell scripts
         shell: pwsh
         run: |
           $files = @(
@@ -32,7 +30,8 @@ jobs:
             "INSTALL-SS-BRAIN-SHORTCUTS.ps1",
             "scrcpy-wireless-launcher/install-taskbar-shortcut.ps1",
             "scrcpy-wireless-launcher/launch-phone.ps1",
-            "scrcpy-wireless-launcher/find-phone.ps1"
+            "scrcpy-wireless-launcher/find-phone.ps1",
+            "scrcpy-wireless-launcher/scrcpy-launcher.ps1"
           )
           foreach ($file in $files) {
             $tokens = $null

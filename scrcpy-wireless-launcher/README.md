@@ -67,9 +67,19 @@ The launcher does not contain the user's IP addresses, pairing ports or mDNS GUI
 
 The only device-specific values in the current two-phone example are the Android model strings. A future configuration file can make those model names user-editable without modifying the launcher itself.
 
-## Important limitation
+## Troubleshooting wireless connections
 
-ADB Wireless Debugging must actually be available on the phone. A launcher cannot reconnect to a phone whose Wireless Debugging service has been switched off by Android.
+The launcher discovers current `_adb-tls-connect._tcp` endpoints from `adb mdns services` on each run. It does not hard-code phone IP addresses, connection ports, pairing ports, or mDNS GUIDs. These values can change and must not be saved as permanent configuration.
+
+If discovery lists a phone but `adb connect` fails, discovery alone does not prove that the TLS ADB connection is authorized. The launcher now:
+
+1. Discovers **all** current `_adb-tls-connect._tcp` endpoints; it does not stop after finding the first phone.
+2. Retries current endpoints and checks both expected models independently (Moto G85 and Moto G54).
+3. If a model is still missing, asks whether this PC is already listed under that phone's **Paired devices**. If it is already paired, it does not needlessly pair again; it rediscovers the current endpoint. If it is not paired, it prompts for the phone's current pairing address and six-digit code.
+4. Never stores pairing codes, pairing ports, or changing ADB connection ports.
+5. Launches each phone only after ADB reports it as `device` and the model matches.
+
+**Android limitation:** Wireless debugging must be ON on the phone for its wireless ADB service to be available. Pairing is persistent authorization and normally does not need repeating, but Windows cannot remotely switch Android Wireless debugging ON after the phone has turned it off. Keep both phones on the same Wi-Fi network as the PC. The pairing port/code shown by **Pair device with pairing code** is separate from the current IP address/connection port shown on the main Wireless debugging screen.
 
 ## License
 
