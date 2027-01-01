@@ -29,19 +29,6 @@ function Resolve-Executable {
     if ($command -and $command.Source) { return $command.Source }
     return $null
 }
-function Test-TcpEndpoint {
-    param([string]$Endpoint, [int]$TimeoutMs = 1800)
-    $parts = $Endpoint -split ':'
-    if ($parts.Count -ne 2) { return $false }
-    $client = New-Object System.Net.Sockets.TcpClient
-    try {
-        $async = $client.BeginConnect($parts[0], [int]$parts[1], $null, $null)
-        if (-not $async.AsyncWaitHandle.WaitOne($TimeoutMs, $false)) { return $false }
-        $client.EndConnect($async)
-        return $client.Connected
-    } catch { return $false }
-    finally { $client.Close() }
-}
 function Get-MdnsEndpoints {
     param([string]$AdbPath)
     $lines = @(& $AdbPath mdns services 2>&1)
@@ -53,40 +40,68 @@ function Get-MdnsEndpoints {
         }
     }
 }
+function Connect-AllDiscoveredPhones {
+    param([string]$AdbPath, [int]$WaitSeconds = 25)
+    $seen = @{}
+    $deadline = (Get-Date).AddSeconds($WaitSeconds)
+    Write-Log ("Discovering ALL advertised wireless ADB endpoints for up to " + $WaitSeconds + " seconds.")
+    do {
+        $current = @(Get-MdnsEndpoints -AdbPath $AdbPath | Sort-Object -Unique)
+        foreach ($endpoint in $current) {
+            if (-not $seen.ContainsKey($endpoint)) {
+                $seen[$endpoint] = 0
+                Write-Log ("mDNS endpoint discovered: " + $endpoint)
+            }
+            if ($seen[$endpoint] -ge 3) { continue }
+            $seen[$endpoint]++
+            $out = @(& $AdbPath connect $endpoint 2>&1)
+            foreach ($line in $out) { Write-Log ("ADB CONNECT " + $endpoint + ": " + $line) }
+        }
+        $devices = @(Get-ConnectedDevices -AdbPath $AdbPath)
+        $g85 = @($devices | Where-Object { (Normalize-Model $_.Model) -eq 'moto g85 5g' }).Count
+        $g54 = @($devices | Where-Object { (Normalize-Model $_.Model) -eq 'moto g54 5g' }).Count
+        if ($g85 -gt 0 -and $g54 -gt 0) { break }
+        Start-Sleep -Seconds 2
+    } while ((Get-Date) -lt $deadline)
+    return @(Get-ConnectedDevices -AdbPath $AdbPath)
+}
+function Get-ConnectedDevices {
+    param([string]$AdbPath)
+    $lines = @(& $AdbPath devices -l 2>&1)
+    foreach ($line in $lines) {
+        $deviceLine = [string]$line
+        if ($deviceLine -match '^\s*(\S+)\s+device\s+.*?\bmodel:(\S+)') {
+            [pscustomobject]@{ Serial = $Matches[1]; Model = $Matches[2] }
+        }
+    }
+}
 function Invoke-Pairing {
-    param([string]$AdbPath, [string]$ConnectEndpoint)
+    param([string]$AdbPath, [string]$PhoneLabel)
     Write-Host ''
-    Write-Host 'ANDROID WIRELESS DEBUGGING PAIRING'
-    Write-Host 'On the phone: Settings > Developer options > Wireless debugging.'
+    Write-Host ("PAIR " + $PhoneLabel)
+    Write-Host 'On this phone, enable Developer options > Wireless debugging.'
     Write-Host 'Choose Pair device with pairing code and keep that screen open.'
-    Write-Host 'Use the IP and PAIRING port shown there, not the connect port.'
-    $pairAddress = Read-Host 'Pairing address, for example 192.168.0.61:37123'
+    Write-Host 'Enter the IP:PAIRING-PORT shown on that pairing screen (not the connect port).'
+    $pairAddress = Read-Host 'Pairing address (IP:port)'
     if ($pairAddress -notmatch '^(?:\d{1,3}\.){3}\d{1,3}:[1-9]\d{0,4}$') {
-        Write-Log 'Pairing cancelled: invalid pairing address.'
+        Write-Log ("Pairing cancelled for " + $PhoneLabel + ": invalid pairing address.")
         return $false
     }
     $pairCode = Read-Host 'Six-digit pairing code'
     if ($pairCode -notmatch '^\d{6}$') {
-        Write-Log 'Pairing cancelled: code must contain six digits.'
+        Write-Log ("Pairing cancelled for " + $PhoneLabel + ": invalid code format.")
         return $false
     }
-    Write-Log ("Running ADB pair against " + $pairAddress + "; code is not logged.")
+    Write-Log ("Pairing " + $PhoneLabel + " at " + $pairAddress + "; code deliberately not logged.")
     $pairOutput = @(& $AdbPath pair $pairAddress $pairCode 2>&1)
     $pairExit = $LASTEXITCODE
     $pairCode = $null
-    foreach ($line in $pairOutput) { Write-Log ("ADB PAIR: " + $line) }
+    foreach ($line in $pairOutput) { Write-Log ("ADB PAIR " + $PhoneLabel + ": " + $line) }
     if ($pairExit -ne 0 -or (($pairOutput -join ' ') -notmatch '(?i)successfully paired')) {
-        Write-Log ("Pairing failed; adb exit code " + $pairExit + ".")
+        Write-Log ("Pairing failed for " + $PhoneLabel + "; adb exit code " + $pairExit + ".")
         return $false
     }
-    Write-Log 'Pairing succeeded. Reconnecting to the current wireless-debugging endpoint.'
-    Start-Sleep -Seconds 2
-    $current = @(Get-MdnsEndpoints -AdbPath $AdbPath | Sort-Object -Unique)
-    if ($current.Count -eq 0) { $current = @($ConnectEndpoint) }
-    foreach ($endpoint in $current) {
-        $out = @(& $AdbPath connect $endpoint 2>&1)
-        foreach ($line in $out) { Write-Log ("ADB CONNECT AFTER PAIR " + $endpoint + ": " + $line) }
-    }
+    Write-Log ("Pairing authorization saved for " + $PhoneLabel + ".")
     return $true
 }
 
@@ -115,82 +130,69 @@ try {
     foreach ($line in @(& $adb version 2>&1)) { Write-Log ("ADB VERSION: " + $line) }
     foreach ($line in @(& $adb start-server 2>&1)) { Write-Log ("ADB SERVER: " + $line) }
 
-    $reachable = @()
-    $deadline = (Get-Date).AddSeconds(20)
-    Write-Log 'Discovering current ADB wireless endpoints for up to 20 seconds.'
-    do {
-        $endpoints = @(Get-MdnsEndpoints -AdbPath $adb | Sort-Object -Unique)
-        foreach ($endpoint in $endpoints) {
-            if ($reachable -contains $endpoint) { continue }
-            Write-Log ("mDNS endpoint: " + $endpoint)
-            if (Test-TcpEndpoint -Endpoint $endpoint) {
-                Write-Log ("TCP PASS: " + $endpoint)
-                $reachable += $endpoint
-            } else {
-                Write-Log ("TCP FAIL: " + $endpoint)
-            }
-        }
-        if ($reachable.Count -gt 0) { break }
-        Start-Sleep -Seconds 2
-    } while ((Get-Date) -lt $deadline)
-
-    foreach ($endpoint in $reachable) {
-        $connected = $false
-        for ($attempt = 1; $attempt -le 3; $attempt++) {
-            $out = @(& $adb connect $endpoint 2>&1)
-            foreach ($line in $out) { Write-Log ("ADB CONNECT " + $endpoint + ": " + $line) }
-            if (($out -join ' ') -match '(?i)connected to|already connected to') {
-                $connected = $true
-                break
-            }
-            Start-Sleep -Seconds 2
-        }
-        if (-not $connected) {
-            Write-Log ("ADB connection failed for " + $endpoint + "; requesting Android pairing.")
-            [void](Invoke-Pairing -AdbPath $adb -ConnectEndpoint $endpoint)
-        }
-    }
-
-    Start-Sleep -Seconds 2
-    $deviceLines = @(& $adb devices -l 2>&1)
-    foreach ($line in $deviceLines) { Write-Log ("ADB DEVICE: " + $line) }
-    $connectedDevices = @()
-    foreach ($line in $deviceLines) {
-        $deviceLine = [string]$line
-        if ($deviceLine -match '^\s*(\S+)\s+device\s+.*?\bmodel:(\S+)') {
-            $connectedDevices += [pscustomobject]@{ Serial = $Matches[1]; Model = $Matches[2] }
-        }
-    }
     $targets = @(
         [pscustomobject]@{ Label = 'Moto G85'; Expected = 'moto g85 5G'; Window = 'Moto-G85' },
         [pscustomobject]@{ Label = 'Moto G54'; Expected = 'moto g54 5G'; Window = 'Moto-G54' }
     )
+
+    # Discover and connect every advertised endpoint. Never stop after the first
+    # phone: the G85 and G54 advertise independent, changing mDNS endpoints.
+    $connectedDevices = @(Connect-AllDiscoveredPhones -AdbPath $adb -WaitSeconds 25)
+
+    # If a model is still missing, offer one explicit pairing attempt for that
+    # model only. Pairing credentials are ephemeral and are never persisted.
+    foreach ($target in $targets) {
+        $present = @($connectedDevices | Where-Object {
+            (Normalize-Model $_.Model) -eq (Normalize-Model $target.Expected)
+        }).Count -gt 0
+        if (-not $present) {
+            Write-Log ("MISSING: " + $target.Label + " is not currently connected.")
+            Write-Host ''
+            Write-Host ($target.Label + ' is not connected.')
+            Write-Host 'If Wireless debugging is OFF, turn it ON first. The launcher cannot switch it on remotely.'
+            Write-Host 'If this PC is already listed under Paired devices, do NOT pair again; check that Wireless debugging is ON.'
+            Write-Host 'If this PC is not listed under Paired devices, pair this phone now.'
+            $answer = Read-Host 'Is this PC already listed under Paired devices? (Y/N)'
+            if ($answer -match '^(?i)y') {
+                Write-Log ($target.Label + ': PC reportedly already paired; will rediscover without re-pairing.')
+            } elseif ($answer -match '^(?i)n') {
+                if (-not (Invoke-Pairing -AdbPath $adb -PhoneLabel $target.Label)) {
+                    Write-Log ("Pairing did not complete for " + $target.Label + ".")
+                }
+            } else {
+                Write-Log ("No valid pairing selection supplied for " + $target.Label + ".")
+            }
+            $connectedDevices = @(Connect-AllDiscoveredPhones -AdbPath $adb -WaitSeconds 30)
+        }
+    }
+
+    $connectedDevices = @(Get-ConnectedDevices -AdbPath $adb)
+    foreach ($device in $connectedDevices) {
+        Write-Log ("ADB DEVICE: serial=" + $device.Serial + "; model=" + $device.Model)
+    }
+
     $launchCount = 0
     foreach ($target in $targets) {
         $device = $connectedDevices | Where-Object {
             (Normalize-Model $_.Model) -eq (Normalize-Model $target.Expected)
         } | Select-Object -First 1
         if (-not $device) {
-            Write-Log ("NOT FOUND: " + $target.Label + " is not authorized/connected in ADB.")
+            Write-Log ("NOT CONNECTED: " + $target.Label + " (" + $target.Expected + ").")
             continue
         }
-        Write-Log ("FOUND: " + $target.Label + "; serial=" + $device.Serial + "; model=" + $device.Model)
+        Write-Log ("VERIFIED: " + $target.Label + "; serial=" + $device.Serial + "; model=" + $device.Model)
         $state = (@(& $adb -s $device.Serial get-state 2>&1) -join ' ').Trim()
         if ($state -ne 'device') {
             Write-Log ("ERROR: ADB state for " + $target.Label + " is " + $state + "; scrcpy not started.")
             continue
         }
-        $stdoutPath = Join-Path $logDirectory ("scrcpy-" + $target.Window + "-" + $stamp + ".stdout.log")
-        $stderrPath = Join-Path $logDirectory ("scrcpy-" + $target.Window + "-" + $stamp + ".stderr.log")
         try {
-            $process = Start-Process -FilePath $scrcpy -ArgumentList @('-s', $device.Serial) -PassThru -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath
+            $arguments = @('-s', $device.Serial, ('--window-title=' + $target.Window))
+            $process = Start-Process -FilePath $scrcpy -ArgumentList $arguments -PassThru
             Start-Sleep -Seconds 2
             $process.Refresh()
             if ($process.HasExited) {
                 Write-Log ("ERROR: scrcpy " + $target.Label + " exited; code=" + $process.ExitCode + ".")
-                if (Test-Path -LiteralPath $stderrPath) {
-                    foreach ($line in (Get-Content -LiteralPath $stderrPath -ErrorAction SilentlyContinue)) { Write-Log ("SCRCPY STDERR: " + $line) }
-                }
             } else {
                 Write-Log ("SUCCESS: scrcpy running for " + $target.Label + "; PID=" + $process.Id + ".")
                 $launchCount++
@@ -199,10 +201,10 @@ try {
             Write-Log ("ERROR: scrcpy start failed for " + $target.Label + ": " + $_.Exception.Message)
         }
     }
-    Write-Log ("Finished. Running scrcpy process count: " + $launchCount + ".")
+    Write-Log ("Finished. scrcpy windows running: " + $launchCount + " of " + $targets.Count + ".")
     Write-Log ("Diagnostic log: " + $logPath)
-    if ($launchCount -eq 0) {
-        Write-Log 'RESULT: No phone window opened. Pairing/connection must succeed before scrcpy can launch.'
+    if ($launchCount -ne $targets.Count) {
+        Write-Log 'RESULT: One or more phones remain unavailable. See the per-device diagnostics above.'
         exit 2
     }
     exit 0
