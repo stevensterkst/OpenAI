@@ -1,9 +1,7 @@
 name: SS CI
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
 jobs:
   python:
     runs-on: ubuntu-latest
